@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Redirect Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .explanation {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .url-display {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .url-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+        }
+        
+        .url-box:last-child {
+            margin-bottom: 0;
+        }
+        
+        .url-icon {
+            color: #6e8efb;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        
+        .url-text {
+            flex: 1;
+            word-break: break-all;
+            font-size: 14px;
+        }
+        
+        .group-badge {
+            background: #a777e3;
+            color: white;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+        
+        .countdown {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .countdown-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #6e8efb;
+            margin-bottom: 15px;
+        }
+        
+        .countdown-timer {
+            font-size: 32px;
+            font-weight: 700;
+            color: #6e8efb;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            width: 0%;
+            border-radius: 4px;
+            transition: width 1s linear;
+        }
+        
+        .manual-redirect {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .redirect-btn {
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .redirect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .url-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .group-badge {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Survey Redirect Tool</h1>
+            <p>You're being randomly assigned to a survey group</p>
+        </div>
+        
+        <div class="content">
+            <div class="explanation">
+                <p>This tool will randomly redirect you to one of two survey groups as part of an A/B testing study. The redirect will happen automatically in a few seconds, or you can click the button below to proceed immediately.</p>
+            </div>
+            
+            <div class="url-display">
+                <div class="url-box">
+                    <i class="fas fa-link url-icon"></i>
+                    <div class="url-text">https://docs.google.com/forms/d/e/1FAIpQLScZEtAucx4raf5lLkzPuJTTYj3BNbeDUIrwxQmBBdyTyVmT0Q/viewform</div>
+                    <div class="group-badge">Control Group</div>
+                </div>
+                
+                <div class="url-box">
+                    <i class="fas fa-link url-icon"></i>
+                    <div class="url-text">https://docs.google.com/forms/d/e/1FAIpQLSdLrbEOZfYtH5YOxK-uoz9PSc1Jmt36kRhLPI4y1hDHuha5Zg/viewform</div>
+                    <div class="group-badge">Treatment Group</div>
+                </div>
+            </div>
+            
+            <div class="countdown">
+                <div class="countdown-text">Redirecting to your assigned survey group in:</div>
+                <div class="countdown-timer" id="countdown">5</div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+            
+            <div class="manual-redirect">
+                <button class="redirect-btn" id="redirectBtn">
+                    <i class="fas fa-forward"></i> Proceed Now
+                </button>
+            </div>
+            
+            <div class="footer">
+                <p>This page will automatically redirect to one of the survey URLs above</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const countdownEl = document.getElementById('countdown');
+            const progressEl = document.getElementById('progress');
+            const redirectBtn = document.getElementById('redirectBtn');
+            
+            // URLs for the surveys
+            const controlUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScZEtAucx4raf5lLkzPuJTTYj3BNbeDUIrwxQmBBdyTyVmT0Q/viewform';
+            const treatmentUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdLrbEOZfYtH5YOxK-uoz9PSc1Jmt36kRhLPI4y1hDHuha5Zg/viewform';
+            
+            // Function to get a random URL
+            function getRandomUrl() {
+                // Randomly select one of the two URLs
+                return Math.random() < 0.5 ? controlUrl : treatmentUrl;
+            }
+            
+            // Function to redirect to a URL
+            function redirectToUrl() {
+                const url = getRandomUrl();
+                window.location.href = url;
+            }
+            
+            // Set up the countdown timer
+            let count = 5;
+            const countdownInterval = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+                progressEl.style.width = `${(5 - count) * 20}%`;
+                
+                if (count <= 0) {
+                    clearInterval(countdownInterval);
+                    redirectToUrl();
+                }
+            }, 1000);
+            
+            // Event listener for the redirect button
+            redirectBtn.addEventListener('click', redirectToUrl);
+        });
+    </script>
+</body>
+</html>
